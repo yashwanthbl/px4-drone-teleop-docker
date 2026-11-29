@@ -1,0 +1,5 @@
+.vscode/
+__pycache__/
+*.pyc
+# Demo recordings from docker/record.sh
+media/*.mp4

@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.9">
+  <world name="showcase">
+    <physics type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+    </physics>
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type="adiabatic"/>
+    <scene>
+      
+      <grid>false</grid>
+      <ambient>0.5 0.5 0.5 0.3</ambient>
+      <background>0.62 0.78 0.95 1</background>
+      <shadows>false</shadows>
+    </scene>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>1 1</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.6</mu>
+                <mu2>0.6</mu2>
+              </ode>
+            </friction>
+            <bounce/>
+            <contact>
+              <collide_bitmask>65535</collide_bitmask>
+              <ode>
+                <min_depth>0.005</min_depth>
+                <kp>1e8</kp>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>400 400</size>
+            </plane>
+          </geometry>
+          <material>
+            <diffuse>0.6 1.0 0.25 0.5</diffuse>
+            <specular>0 0 0 0</specular>
+            <emissive>0 0 0 0</emissive>
+          </material>
+        </visual>
+        <pose>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <pose>0 0 0 0 -0 0</pose>
+      <self_collide>false</self_collide>
+    </model>
+    <light name="sunUTC" type="directional">
+      <pose>0 0 500 0 -0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <intensity>1</intensity>
+      <direction>0.001 0.625 -0.78</direction>
+      <diffuse>0.904 0.904 0.904 1</diffuse>
+      <specular>0.271 0.271 0.271 1</specular>
+      <attenuation>
+        <range>2000</range>
+        <linear>0</linear>
+        <constant>1</constant>
+        <quadratic>0</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+    <light type="directional" name="sun_2">
+      <cast_shadows>false</cast_shadows>
+      <pose>200 200 200 0 0 0</pose>
+      <diffuse>0.5 0.5 0.5 0.3</diffuse>
+      <specular>0.2 0.2 0.2 0.3</specular>
+      <attenuation>
+        <range>2000</range>
+        <constant>1</constant>
+        <linear>0</linear>
+        <quadratic>0</quadratic>
+      </attenuation>
+      <direction>0.01 0.01 -0.9</direction>
+    </light>
+    
+    <include>
+      <uri>model://helipad</uri>
+      <name>helipad</name>
+      <pose>0 0 0.01 0 0 0</pose>
+    </include>
+    <model name="gate0_left">
+      <static>true</static>
+      <pose>10 -1.5 1.75 0 0 0.0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.18 0.18 3.5</size></box></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><box><size>0.18 0.18 3.5</size></box></geometry>
+          <material><ambient>1 0.45 0.05 1</ambient><diffuse>1 0.45 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="gate0_right">
+      <static>true</static>
+      <pose>10 1.5 1.75 0 0 0.0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.18 0.18 3.5</size></box></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><box><size>0.18 0.18 3.5</size></box></geometry>
+          <material><ambient>1 0.45 0.05 1</ambient><diffuse>1 0.45 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="gate0_top">
+      <static>true</static>
+      <pose>10 0 3.5 0 0 0.0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.18 3.18 0.18</size></box></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><box><size>0.18 3.18 0.18</size></box></geometry>
+          <material><ambient>1 0.45 0.05 1</ambient><diffuse>1 0.45 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="gate1_left">
+      <static>true</static>
+      <pose>20 2.5 1.75 0 0 0.0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.18 0.18 3.5</size></box></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><box><size>0.18 0.18 3.5</size></box></geometry>
+          <material><ambient>0.1 0.45 1 1</ambient><diffuse>0.1 0.45 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="gate1_right">
+      <static>true</static>
+      <pose>20 5.5 1.75 0 0 0.0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.18 0.18 3.5</size></box></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><box><size>0.18 0.18 3.5</size></box></geometry>
+          <material><ambient>0.1 0.45 1 1</ambient><diffuse>0.1 0.45 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="gate1_top">
+      <static>true</static>
+      <pose>20 4 3.5 0 0 0.0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.18 3.18 0.18</size></box></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><box><size>0.18 3.18 0.18</size></box></geometry>
+          <material><ambient>0.1 0.45 1 1</ambient><diffuse>0.1 0.45 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="gate2_left">
+      <static>true</static>
+      <pose>30 -5.5 1.75 0 0 0.0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.18 0.18 3.5</size></box></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><box><size>0.18 0.18 3.5</size></box></geometry>
+          <material><ambient>1 0.45 0.05 1</ambient><diffuse>1 0.45 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="gate2_right">
+      <static>true</static>
+      <pose>30 -2.5 1.75 0 0 0.0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.18 0.18 3.5</size></box></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><box><size>0.18 0.18 3.5</size></box></geometry>
+          <material><ambient>1 0.45 0.05 1</ambient><diffuse>1 0.45 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="gate2_top">
+      <static>true</static>
+      <pose>30 -4 3.5 0 0 0.0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.18 3.18 0.18</size></box></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><box><size>0.18 3.18 0.18</size></box></geometry>
+          <material><ambient>1 0.45 0.05 1</ambient><diffuse>1 0.45 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="gate3_left">
+      <static>true</static>
+      <pose>40 2.5 1.75 0 0 0.0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.18 0.18 3.5</size></box></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><box><size>0.18 0.18 3.5</size></box></geometry>
+          <material><ambient>0.1 0.45 1 1</ambient><diffuse>0.1 0.45 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="gate3_right">
+      <static>true</static>
+      <pose>40 5.5 1.75 0 0 0.0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.18 0.18 3.5</size></box></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><box><size>0.18 0.18 3.5</size></box></geometry>
+          <material><ambient>0.1 0.45 1 1</ambient><diffuse>0.1 0.45 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="gate3_top">
+      <static>true</static>
+      <pose>40 4 3.5 0 0 0.0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.18 3.18 0.18</size></box></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><box><size>0.18 3.18 0.18</size></box></geometry>
+          <material><ambient>0.1 0.45 1 1</ambient><diffuse>0.1 0.45 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="gate4_left">
+      <static>true</static>
+      <pose>50 -1.5 1.75 0 0 0.0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.18 0.18 3.5</size></box></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><box><size>0.18 0.18 3.5</size></box></geometry>
+          <material><ambient>1 0.45 0.05 1</ambient><diffuse>1 0.45 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="gate4_right">
+      <static>true</static>
+      <pose>50 1.5 1.75 0 0 0.0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.18 0.18 3.5</size></box></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><box><size>0.18 0.18 3.5</size></box></geometry>
+          <material><ambient>1 0.45 0.05 1</ambient><diffuse>1 0.45 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="gate4_top">
+      <static>true</static>
+      <pose>50 0 3.5 0 0 0.0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.18 3.18 0.18</size></box></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><box><size>0.18 3.18 0.18</size></box></geometry>
+          <material><ambient>1 0.45 0.05 1</ambient><diffuse>1 0.45 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_l0">
+      <static>true</static>
+      <pose>5 -9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_r0">
+      <static>true</static>
+      <pose>5 9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_l1">
+      <static>true</static>
+      <pose>10 -9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.9 0.12 0.12 1</ambient><diffuse>0.9 0.12 0.12 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_r1">
+      <static>true</static>
+      <pose>10 9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.9 0.12 0.12 1</ambient><diffuse>0.9 0.12 0.12 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_l2">
+      <static>true</static>
+      <pose>15 -9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_r2">
+      <static>true</static>
+      <pose>15 9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_l3">
+      <static>true</static>
+      <pose>20 -9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.9 0.12 0.12 1</ambient><diffuse>0.9 0.12 0.12 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_r3">
+      <static>true</static>
+      <pose>20 9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.9 0.12 0.12 1</ambient><diffuse>0.9 0.12 0.12 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_l4">
+      <static>true</static>
+      <pose>25 -9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_r4">
+      <static>true</static>
+      <pose>25 9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_l5">
+      <static>true</static>
+      <pose>30 -9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.9 0.12 0.12 1</ambient><diffuse>0.9 0.12 0.12 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_r5">
+      <static>true</static>
+      <pose>30 9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.9 0.12 0.12 1</ambient><diffuse>0.9 0.12 0.12 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_l6">
+      <static>true</static>
+      <pose>35 -9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_r6">
+      <static>true</static>
+      <pose>35 9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_l7">
+      <static>true</static>
+      <pose>40 -9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.9 0.12 0.12 1</ambient><diffuse>0.9 0.12 0.12 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_r7">
+      <static>true</static>
+      <pose>40 9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.9 0.12 0.12 1</ambient><diffuse>0.9 0.12 0.12 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_l8">
+      <static>true</static>
+      <pose>45 -9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_r8">
+      <static>true</static>
+      <pose>45 9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_l9">
+      <static>true</static>
+      <pose>50 -9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.9 0.12 0.12 1</ambient><diffuse>0.9 0.12 0.12 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_r9">
+      <static>true</static>
+      <pose>50 9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.9 0.12 0.12 1</ambient><diffuse>0.9 0.12 0.12 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_l10">
+      <static>true</static>
+      <pose>55 -9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pylon_r10">
+      <static>true</static>
+      <pose>55 9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><cylinder><radius>0.25</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="finish_pad">
+      <static>true</static>
+      <pose>60 0 0.02 0 0 0.0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>4 4 0.04</size></box></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><box><size>4 4 0.04</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="finish_stripe">
+      <static>true</static>
+      <pose>60 0 0.05 0 0 0.0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>4 0.5 0.02</size></box></geometry></collision>
+        <visual name="v">
+          <cast_shadows>true</cast_shadows>
+          <geometry><box><size>4 0.5 0.02</size></box></geometry>
+          <material><ambient>0.9 0.12 0.12 1</ambient><diffuse>0.9 0.12 0.12 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>47.397971057728974</latitude_deg>
+      <longitude_deg> 8.546163739800146</longitude_deg>
+      <elevation>0</elevation>
+    </spherical_coordinates>
+  </world>
+</sdf>

@@ -1,0 +1,4 @@
+[app] (title=Gazebo.*)
+  [Maximized]	{yes}
+  [Deco]	{NONE}
+[end]
