@@ -6,6 +6,11 @@ web browser.
 
 **Built with:** ROS 2 Humble · PX4 Autopilot v1.17 · Gazebo Harmonic · Micro XRCE-DDS · Docker
 
+<p align="center">
+  <img src="docs/demo.gif" alt="Drone flying through the gates of the showcase course, controlled with the keyboard" width="720">
+</p>
+<p align="center"><em>Keyboard-controlled flight through the showcase course (shown at 1.5× speed)</em></p>
+
 ---
 
 ## ✨ What it does
